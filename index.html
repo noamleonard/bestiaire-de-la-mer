@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Bestiaire de la Mer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Carnet de bord d'un marin naturaliste : planches illustrées à l'encre sur papier froid, tampons corail à collectionner, bandeau d'encre avec les coordonnées de la cache. */
+:root {
+  --paper: #ECEFE8;
+  --paper-2: #E1E6DE;
+  --card: #F7F9F4;
+  --ink: #12263E;
+  --ink-soft: #3F566E;
+  --rule: #B9C5C6;
+  --band: #12263E;
+  --band-fg: #F3F0E4;
+  --band-mute: #9FB8C6;
+  --stamp: #C9452E;
+  --stamp-bg: #FBE3DC;
+  --btn: #E4573D;
+  --btn-ink: #1F0B06;
+  --wash: #BFDCE4;
+  --gold: #E8D39A;
+  --gold-ink: #3A2D0B;
+  --ok: #1F6B4A;
+  --bad: #A8271E;
+  --bad-bg: #F9E2DE;
+  --f-display: "IM Fell English", "Iowan Old Style", Georgia, serif;
+  --f-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0C1B2C; --paper-2: #112841; --card: #12304B; --ink: #E9EEE6; --ink-soft: #A6BDCB; --rule: #2C516B;
+    --band: #06111D; --band-fg: #F3F0E4; --band-mute: #8DB0C2; --stamp: #FF8A72; --stamp-bg: #4B2119;
+    --btn: #FF8A72; --btn-ink: #2A0D07; --wash: #1F5772; --gold: #E8D39A; --gold-ink: #3A2D0B;
+    --ok: #7FE0AE; --bad: #FF9E94; --bad-bg: #55201C; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0C1B2C; --paper-2: #112841; --card: #12304B; --ink: #E9EEE6; --ink-soft: #A6BDCB; --rule: #2C516B;
+  --band: #06111D; --band-fg: #F3F0E4; --band-mute: #8DB0C2; --stamp: #FF8A72; --stamp-bg: #4B2119;
+  --btn: #FF8A72; --btn-ink: #2A0D07; --wash: #1F5772; --gold: #E8D39A; --gold-ink: #3A2D0B;
+  --ok: #7FE0AE; --bad: #FF9E94; --bad-bg: #55201C; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 1.0625rem; line-height: 1.55; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 400; line-height: 1.12; text-wrap: balance; margin: 0; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--stamp); outline-offset: 2px; }
+.app { max-width: 34rem; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
+.gutter { padding-inline: 16px; }
+.art { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Bandeau coordonnées */
+.hdr { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--band); color: var(--band-fg); padding: 10px 16px 12px; border-bottom: 3px double var(--band-mute); }
+.hdr-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.hdr-title { font-family: var(--f-display); font-size: 1.05rem; line-height: 1.1; min-width: 0; }
+.hdr-btns { display: flex; gap: 8px; }
+.hdr-nav { background: none; border: 1px solid var(--band-mute); color: var(--band-fg); border-radius: 8px; padding: 6px 10px; min-height: 36px; font-size: .9375rem; cursor: pointer; }
+.gps { display: grid; gap: 4px; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.gps-cap { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--band-mute); }
+.gps-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .9375rem; }
+.gps-lab { color: var(--band-mute); min-width: 6.2rem; }
+.gps-fix { font-weight: 700; }
+.slot { display: inline-grid; place-items: center; width: 2rem; height: 2.2rem; border-radius: 6px; border: 1px dashed var(--band-mute); font-family: var(--f-display); font-size: 1.25rem; color: var(--band-mute); }
+.slot.found { background: var(--gold); color: var(--gold-ink); border: 1px solid var(--gold); font-weight: 700; }
+
+main { flex: 1; padding-block: 20px 36px; display: grid; gap: 16px; align-content: start; }
+
+/* Accueil */
+.hero { background: var(--band); color: var(--band-fg); padding: 28px 16px 30px; position: relative; overflow: hidden; border-bottom: 3px double var(--band-mute); }
+.kicker { text-transform: uppercase; letter-spacing: .14em; font-size: .8125rem; font-weight: 700; color: var(--band-mute); margin: 0 0 10px; }
+.hero h1 { font-size: clamp(2.2rem, 10vw, 3.1rem); }
+.hero .sub { font-size: 1.1875rem; margin: 12px 0 0; max-width: 20rem; }
+.hero .bottle { position: absolute; right: 10px; top: 18px; width: 84px; height: 112px; color: var(--gold); transform: rotate(14deg); opacity: .95; }
+.story { margin: 20px 16px 0; padding: 16px; background: var(--card); border: 1px solid var(--rule); border-radius: 4px; outline: 1px solid var(--rule); outline-offset: 4px; }
+.story h2 { font-size: 1.35rem; margin-bottom: 8px; }
+.story p { margin: 0 0 10px; }
+.story p:last-child { margin: 0; }
+.story .sign { font-family: var(--f-display); font-style: italic; text-align: right; color: var(--ink-soft); }
+.home-actions { display: grid; gap: 12px; padding: 22px 16px 0; }
+
+/* Boutons */
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 56px; border-radius: 12px; border: 2px solid transparent; padding: 12px 18px; font-weight: 700; font-size: 1.125rem; cursor: pointer; text-align: center; text-decoration: none; }
+.btn-primary { background: var(--btn); color: var(--btn-ink); }
+.btn-gold { background: var(--gold); color: var(--gold-ink); }
+.btn-ghost { background: transparent; border-color: var(--ink); color: var(--ink); }
+.btn:active { transform: translateY(1px); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+/* Cartes et planches */
+.card { background: var(--card); border: 1px solid var(--rule); border-radius: 4px; padding: 16px; }
+.card h2 { font-size: 1.5rem; }
+.lead { color: var(--ink-soft); margin: 6px 0 0; }
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tile { position: relative; display: grid; gap: 4px; justify-items: center; text-align: center; width: 100%; background: var(--card); border: 1px solid var(--rule); outline: 1px solid var(--rule); outline-offset: -6px; border-radius: 4px; padding: 14px 10px 12px; min-height: 190px; cursor: pointer; color: var(--ink); }
+.tile .pl { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+.tile .figure { width: 86px; height: 86px; color: var(--ink); opacity: .35; }
+.tile .name { font-family: var(--f-display); font-size: 1.25rem; line-height: 1.1; }
+.tile .latin { font-style: italic; font-size: .8125rem; color: var(--ink-soft); }
+.tile .st { font-size: .8125rem; font-weight: 700; color: var(--ink-soft); }
+.tile.done .figure { opacity: 1; }
+.tile.done .st { color: var(--ok); }
+.tile.todo { border-color: var(--ink); }
+.stamp { position: absolute; right: 8px; top: 34px; transform: rotate(-14deg); border: 2px solid var(--stamp); color: var(--stamp); background: var(--stamp-bg); border-radius: 6px; padding: 1px 7px; font-weight: 700; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+.final-tile { grid-column: 1 / -1; }
+
+/* Énigme */
+.plate { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; }
+.plate .figure { width: 96px; height: 96px; color: var(--ink); }
+.plate .pl { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--stamp); font-weight: 700; margin: 0 0 4px; }
+.plate h2 { font-size: 1.6rem; }
+.plate .latin { font-style: italic; color: var(--ink-soft); margin: 2px 0 0; font-size: .9375rem; }
+.msg-lab { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); margin: 18px 0 6px; font-weight: 700; }
+.riddle { font-family: var(--f-display); font-style: italic; font-size: 1.3rem; line-height: 1.4; margin: 0; padding: 10px 0 10px 14px; border-left: 3px solid var(--wash); }
+.answer { display: grid; gap: 10px; margin-top: 18px; }
+.answer label { font-weight: 700; }
+.digit { width: 100%; min-height: 64px; text-align: center; font-family: var(--f-display); font-size: 2.2rem; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); color: var(--ink); appearance: textfield; -moz-appearance: textfield; }
+.digit::-webkit-outer-spin-button, .digit::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.msg { border-radius: 8px; padding: 12px 14px; font-weight: 700; }
+.msg.bad { background: var(--bad-bg); color: var(--bad); }
+.msg.ok { color: var(--ok); background: transparent; padding: 0; font-family: var(--f-display); font-size: 1.4rem; font-weight: 400; }
+.found { margin-top: 16px; display: grid; gap: 12px; }
+.fact { background: var(--paper-2); border-radius: 6px; padding: 12px 14px; }
+.fact b { display: block; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 4px; }
+.fact p { margin: 0; }
+.pop { animation: pop .5s ease-out; }
+@keyframes pop { 0% { transform: scale(.94) rotate(-2deg); opacity: .3; } 60% { transform: scale(1.03); } 100% { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .pop { animation: none; } }
+
+/* Final */
+.letter { background: var(--card); border: 1px solid var(--rule); padding: 18px 16px; border-radius: 4px; font-family: var(--f-display); font-size: 1.25rem; line-height: 1.45; }
+.letter p { margin: 0 0 10px; }
+.letter .sign { font-style: italic; text-align: right; color: var(--ink-soft); margin: 0; }
+.final-coords { font-family: var(--f-display); font-size: 1.8rem; line-height: 1.3; font-variant-numeric: tabular-nums; background: var(--band); color: var(--band-fg); border-radius: 4px; padding: 14px 16px; overflow-wrap: anywhere; user-select: all; border: 3px double var(--band-mute); }
+.final-coords span { color: var(--gold); }
+.row2 { display: grid; gap: 10px; }
+.small { color: var(--ink-soft); font-size: .9375rem; margin: 0; }
+.cap { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--stamp); font-weight: 700; margin: 0 0 6px; }
+
+/* Dépôt de la photo */
+.drop { display: grid; gap: 12px; }
+.drop input[type="text"] { width: 100%; min-height: 52px; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); color: var(--ink); padding: 8px 12px; }
+.teambox { display: grid; gap: 8px; }
+.teambox label { font-weight: 700; }
+.teambox input { width: 100%; min-height: 56px; border: 2px solid var(--ink); border-radius: 12px; background: var(--card); color: var(--ink); padding: 8px 14px; font-size: 1.125rem; }
+.pick { position: relative; overflow: hidden; }
+.pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; font-size: 0; }
+.thumb { width: 100%; max-height: 320px; object-fit: cover; border-radius: 6px; border: 1px solid var(--rule); display: block; }
+.done-card { text-align: center; display: grid; gap: 10px; justify-items: center; }
+.done-card .stamp { position: static; transform: rotate(-6deg); font-size: 1rem; padding: 4px 12px; }
+.done-card p { margin: 0; }
+
+/* Règles */
+dialog { width: min(32rem, calc(100% - 32px)); max-height: 86vh; overflow: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); color: var(--ink); padding: 18px; }
+dialog::backdrop { background: rgba(4,14,24,.7); }
+dialog h2 { font-size: 1.5rem; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0; padding: 0; list-style: none; }
+.facts li { background: var(--paper-2); border-radius: 6px; padding: 10px 12px; }
+.facts b { display: block; font-family: var(--f-display); font-weight: 400; font-size: 1.2rem; }
+.facts span { color: var(--ink-soft); font-size: .875rem; }
+.rules { padding-left: 1.2rem; margin: 10px 0 16px; display: grid; gap: 6px; }
+.reset { background: none; border: none; color: var(--ink-soft); text-decoration: underline; padding: 10px; cursor: pointer; justify-self: center; }
+</style>
+<style>html,body{margin:0;background:var(--paper)}</style>
+</head>
+<body>
+
+
+<div class="app" id="app"></div>
+
+<dialog id="rules" aria-labelledby="rules-title">
+  <h2 id="rules-title">Règles et infos pratiques</h2>
+  <ul class="facts">
+    <li><b>2 h</b><span>Durée</span></li>
+    <li><b>1,5 km</b><span>Distance</span></li>
+    <li><b>Place Rossetti</b><span>Départ</span></li>
+    <li><b>Arrivée mystère</b><span>À découvrir avec les six chiffres</span></li>
+  </ul>
+  <ol class="rules">
+    <li>Six créatures, six lieux du Vieux-Nice. Chaque énigme donne un chiffre de 0 à 9.</li>
+    <li>Tu choisis l'ordre des étapes.</li>
+    <li>Les six chiffres complètent les coordonnées GPS de la cache du marin.</li>
+    <li>Joue seul ou à deux. Reste attentif à la circulation et respecte les riverains.</li>
+  </ol>
+  <button class="btn btn-gold" id="rules-close" type="button">J'ai compris</button>
+</dialog>
+
+<script>
+(function () {
+  /* Dessins au trait : un seul viewBox 100 x 100, tracé à l'encre. */
+  var ART = {
+    poulpe: '<ellipse cx="50" cy="34" rx="22" ry="19"/><circle cx="42" cy="34" r="2.2"/><circle cx="58" cy="34" r="2.2"/><path d="M30 48C22 62 26 78 12 82M38 52C34 68 40 84 30 92M50 53C50 68 46 82 52 94M62 52C66 68 60 84 70 92M70 48C78 62 74 78 88 82"/>',
+    hippocampe: '<path d="M56 16c12-2 18 8 12 16-4 5-10 6-9 14 1 9 11 13 8 24-3 11-16 14-21 8-4-5 2-11 5-14"/><path d="M68 24h14"/><circle cx="60" cy="24" r="1.8"/><path d="M56 16l-3-7M52 34l-6 2M58 50l-7 3M62 66l-8 3"/>',
+    meduse: '<path d="M20 50C20 18 80 18 80 50Q70 58 60 50Q50 58 40 50Q30 58 20 50Z"/><path d="M34 56c-5 10 5 14 0 26M50 58c-5 10 5 16 0 30M66 56c-5 10 5 14 0 26"/><path d="M34 34c4-8 12-12 20-12"/>',
+    crabe: '<ellipse cx="50" cy="60" rx="23" ry="14"/><path d="M43 47l-3-9M57 47l3-9"/><circle cx="40" cy="36" r="2.4"/><circle cx="60" cy="36" r="2.4"/><path d="M28 56C18 56 10 46 15 35c6 2 11 5 14 12"/><path d="M72 56C82 56 90 46 85 35c-6 2-11 5-14 12"/><path d="M30 66L18 74M33 71L24 83M39 74L33 87M70 66l12 8M67 71l9 12M61 74l6 13"/>',
+    mouette: '<path d="M6 54C22 28 40 32 50 54C60 32 78 28 94 54"/><path d="M6 54c14-6 26-2 36 8M94 54c-14-6-26-2-36 8"/><path d="M50 54c0 10-1 18-4 26"/>',
+    oursin: (function () {
+      var s = '<circle cx="50" cy="55" r="17"/>';
+      for (var i = 0; i < 18; i++) {
+        var a = (i / 18) * Math.PI * 2, c = Math.cos(a), n = Math.sin(a);
+        s += '<path d="M' + (50 + 19 * c).toFixed(1) + " " + (55 + 19 * n).toFixed(1) + "L" + (50 + 34 * c).toFixed(1) + " " + (55 + 34 * n).toFixed(1) + '"/>';
+      }
+      return s + '<path d="M43 58q7 6 14 0"/><circle cx="43" cy="50" r="1.5"/><circle cx="57" cy="50" r="1.5"/>';
+    })(),
+    dauphin: '<path d="M8 62C22 34 58 24 80 44c4 4 10 3 14-3-1 14-9 20-20 20C56 70 28 76 8 62Z"/><path d="M52 31c2-9 8-12 14-8"/><circle cx="76" cy="46" r="1.8"/><path d="M8 62C4 56 3 50 6 44M8 62c-4 4-4 10-1 14"/>',
+    bouteille: '<path d="M44 8h12v14c0 4 12 8 12 22v44c0 4-4 8-8 8H40c-4 0-8-4-8-8V44c0-14 12-18 12-22z"/><path d="M42 8h16"/><path d="M42 50h16M42 60h16M42 70h12"/>'
+  };
+  function art(k, cls) { return '<svg class="art ' + (cls || "") + '" viewBox="0 0 100 100" aria-hidden="true">' + ART[k] + "</svg>"; }
+
+  var STEPS = [
+    { n: 1, roman: "I", letter: "A", art: "poulpe", name: "Le Poulpe", latin: "Octopus vulgaris",
+      riddle: "Le Poulpe n'a pas de squelette, mais il a un cœur de plus que toi, et même un de plus encore. Lève les yeux vers la grande frise gravée en lettres dorées sur la façade de la cathédrale : compte les lettres M, puis multiplie ce nombre par le nombre de cœurs d'un poulpe.", answer: 9,
+      fact: "Le poulpe a trois cœurs et du sang bleu. Derrière toi, la cathédrale Sainte-Réparate est une église baroque du XVIIe siècle, dédiée à la sainte patronne de Nice." },
+    { n: 2, roman: "II", letter: "C", art: "hippocampe", name: "L'Hippocampe", latin: "Hippocampus hippocampus",
+      riddle: "Nice parle deux langues sur ses plaques de rue. Dans la rue Droite, sous le nom français, lis le nom en niçois : il comporte deux mots. L'Hippocampe se cache dans le second : compte ses lettres.", answer: 6,
+      fact: "Chez l'hippocampe, c'est le mâle qui porte les petits. À Nice, les plaques sont bilingues : le niçois, langue romane de la région, y figure à côté du français, et « carriera » veut dire « rue »." },
+    { n: 3, roman: "III", letter: "D", art: "meduse", name: "La Méduse", latin: "Pelagia noctiluca",
+      riddle: "La Méduse n'a ni cerveau ni cœur, mais elle sait additionner. Devine le numéro de rue du palais baroque de la rue Droite, puis additionne ses deux chiffres.", answer: 6,
+      fact: "Une méduse est faite presque uniquement d'eau. Le Palais Lascaris, lui, est un palais baroque du XVIIe siècle qui se visite : il abrite entre autres une pharmacie ancienne." },
+    { n: 4, roman: "IV", letter: "B", art: "crabe", name: "Le Crabe", latin: "Carcinus aestuarii",
+      riddle: "Le Crabe avance toujours de côté, sur plusieurs paires de pattes marcheuses (les pinces ne comptent pas). Sous la double arcade du Cours Saleya, côté rue des Ponchettes, lève les yeux et lis la première inscription latine gravée sur la frise : elle contient un nombre en chiffres romains. Calcule-le, multiplie-le par le nombre de paires de pattes marcheuses du crabe, et ne garde que le chiffre des unités.", answer: 2,
+      fact: "Le crabe marche de côté parce que ses pattes se plient latéralement. Sur la frise, l'autre inscription latine salue l'arrivée du roi Charles-Félix : les Niçois lui « ouvrent leur porte et leurs cœurs »." },
+    { n: 5, roman: "V", letter: "E", art: "mouette", name: "La Mouette", latin: "Chroicocephalus ridibundus",
+      riddle: "La Mouette voit le Vieux-Nice d'en haut. Elle te montre la colline qui ferme le Cours Saleya vers l'est : relève sa hauteur en mètres, sur un panneau d'information du parc ou sur ton application de cartographie. La Mouette vole toujours un cran sous le sommet : prends le chiffre des dizaines de cette hauteur et retire-lui 1.", answer: 8,
+      fact: "Une citadelle couronnait la colline du Château jusqu'en 1706, quand les troupes de Louis XIV l'ont détruite. Aujourd'hui, c'est un parc d'une vingtaine d'hectares avec une cascade du XIXe siècle." },
+    { n: 6, roman: "VI", letter: "F", art: "oursin", name: "L'Oursin", latin: "Paracentrotus lividus",
+      riddle: "L'Oursin ne sort que quand la mer est calme, mais le marché du Cours Saleya, lui, ne se repose jamais. Le lundi, les fleurs laissent la place à un marché d'objets anciens. Compte les lettres du mot qui désigne ce marché et qui commence par B.", answer: 8,
+      fact: "L'oursin se déplace sur des centaines de minuscules pieds tubulaires. Sur le cours, l'activité dure du matin jusqu'en soirée, et un marché nocturne d'art et d'artisanat s'installe l'été." }
+  ];
+  var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSf_fHzcwFffCRuw6HWToAFBB4peosZiPp1f5L8yqgc_UWTaxQ/viewform"; /* lien du Google Forms de dépôt des photos */
+  var TEAM_ENTRY = ""; /* ex. entry.123456789, pour pré-remplir le nom d'équipe */
+  var KEY = "bestiaire-mer-v3";
+  var state = { view: "home", current: 1, found: {}, justFound: false, error: "", teamError: "", done: false, team: "", saved: "", photoURL: "", file: null, sending: false, sendError: "" };
+
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (s && s.found) { state.found = s.found; state.view = s.view === "home" ? "home" : "board"; state.done = !!s.done; state.team = s.team || ""; state.saved = s.saved || ""; }
+    } catch (e) {}
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ found: state.found, view: state.view, done: state.done, team: state.team, saved: state.saved })); } catch (e) {} }
+  function step(n) { return STEPS[n - 1]; }
+  function isDone(n) { return step(n).letter in state.found; }
+  function count() { return Object.keys(state.found).length; }
+  function digit(l) { return state.found.hasOwnProperty(l) ? String(state.found[l]) : null; }
+  function el(id) { return document.getElementById(id); }
+
+  function slots(letters) {
+    return letters.map(function (l) {
+      var d = digit(l);
+      return '<span class="slot ' + (d !== null ? "found" : "") + '" aria-label="' + (d !== null ? "chiffre " + d : "lettre " + l + " non trouvée") + '">' + (d !== null ? d : l) + "</span>";
+    }).join("");
+  }
+  function header() {
+    return '<header class="hdr"><div class="hdr-top"><span class="hdr-title">Le Bestiaire de la Mer</span>' +
+      '<span class="hdr-btns">' + (state.view !== "board" ? '<button class="hdr-nav" id="to-board" type="button">Carnet</button>' : "") + '<button class="hdr-nav" id="to-home" type="button">Accueil</button></span></div>' +
+      '<div class="gps"><div class="gps-cap">' + (state.team ? "Équipe " + state.team.replace(/</g, "&lt;") + " · " : "") + 'Coordonnées de la cache</div>' +
+      '<div class="gps-row"><span class="gps-lab">Latitude</span><span class="gps-fix">N 43° 41,</span>' + slots(["A", "B", "C"]) + "</div>" +
+      '<div class="gps-row"><span class="gps-lab">Longitude</span><span class="gps-fix">E 007° 16,</span>' + slots(["D", "E", "F"]) + "</div></div></header>";
+  }
+
+  function homeView() {
+    return '<div class="hero"><p class="kicker">Urban Safari · Vieux-Nice</p><h1>Le Bestiaire de la Mer</h1>' +
+      '<p class="sub">6 créatures, 6 chiffres, 1 lieu secret.</p><div class="bottle">' + art("bouteille") + "</div></div>" +
+      '<section class="story" aria-labelledby="st-t"><h2 id="st-t">Message dans une bouteille</h2>' +
+      "<p>Un vieux marin niçois a disparu en laissant son carnet de bord. Il en a déchiré six pages, glissées chacune dans une bouteille et confiées à une créature de la mer qui se cache dans le Vieux-Nice.</p>" +
+      "<p>Retrouve les six créatures. Chacune garde un chiffre, et les six chiffres forment les coordonnées de l'endroit où le marin a laissé sa cache.</p>" +
+      '<p class="sign">— trouvé dans le port, scellé à la cire</p></section>' +
+      '<div class="home-actions"><div class="teambox"><label for="team-home">Nom de ton équipe</label><input type="text" id="team-home" autocomplete="off" maxlength="60" placeholder="Ex. Les Pieuvres" value="' + state.team.replace(/"/g, "&quot;") + '">' + (state.teamError ? '<div class="msg bad" role="alert">' + state.teamError + "</div>" : "") + "</div>" +
+      '<button class="btn btn-ghost" id="open-rules" type="button">Voir les règles et infos pratiques</button>' +
+      '<button class="btn btn-primary" id="start" type="button">' + (count() ? "Reprendre le Safari" : "Commencer le Safari") + "</button></div>";
+  }
+
+  function boardView() {
+    var all = count() === 6;
+    var tiles = STEPS.map(function (s) {
+      var done = isDone(s.n);
+      return '<li><button class="tile ' + (done ? "done" : "todo") + '" data-step="' + s.n + '" type="button">' +
+        '<span class="pl">Planche ' + s.roman + '</span><span class="figure">' + art(s.art) + "</span>" +
+        '<span class="name">' + s.name + '</span><span class="latin">' + s.latin + "</span>" +
+        '<span class="st">' + (done ? "Page récupérée" : "À retrouver") + "</span>" + (done ? '<span class="stamp">Trouvé</span>' : "") + "</button></li>";
+    }).join("");
+    return '<div class="card"><h2>Le carnet du marin</h2><p class="lead">' + count() + " page" + (count() > 1 ? "s" : "") + " sur 6 retrouvée" + (count() > 1 ? "s" : "") + ". " +
+      (state.done ? "Aventure terminée." : all ? "Le lieu de la cache est connu." : "Choisis la créature que tu veux chercher en premier.") + "</p></div>" +
+      '<ul class="grid">' + tiles + "</ul>" +
+      '<button class="btn ' + (all ? "btn-primary" : "btn-ghost") + '" id="to-final" type="button"' + (all ? "" : " disabled") + ">" + (all ? "Lire le dernier message" : "Dernier message (6 chiffres requis)") + "</button>" +
+      '<button class="reset" id="reset" type="button">Recommencer à zéro</button>';
+  }
+
+  function enigmaView() {
+    var s = step(state.current), done = isDone(s.n), d = digit(s.letter), fb = "";
+    if (state.error) fb = '<div class="msg bad" role="alert">' + state.error + "</div>";
+    if (done) {
+      var last = count() === 6;
+      fb = '<div class="found ' + (state.justFound ? "pop" : "") + '"><div class="msg ok" role="status">' +
+        (state.justFound ? "Bravo ! Tu as trouvé la lettre " + s.letter + " : c'est le chiffre " + d + "." : "Déjà résolu : la lettre " + s.letter + " vaut " + d + ".") + "</div>" +
+        '<div class="fact"><b>Le saviez-vous ?</b><p>' + s.fact + "</p></div>" +
+        '<button class="btn ' + (state.justFound ? "btn-primary" : "btn-ghost") + '" id="' + (state.justFound ? "next" : "to-board2") + '" type="button">' +
+        (state.justFound ? (last ? "Lire le dernier message" : "Choisir une autre créature") : "Retour au carnet") + "</button></div>";
+    }
+    return '<article class="card"><div class="plate"><span class="figure">' + art(s.art) + "</span><div>" +
+      '<p class="pl">Planche ' + s.roman + " · lettre " + s.letter + "</p><h2>" + s.name + '</h2><p class="latin">' + s.latin + "</p></div></div>" +
+      '<p class="msg-lab">Message du marin</p><p class="riddle">' + s.riddle + "</p>" +
+      '<form class="answer" id="form" novalidate><label for="digit">Ton chiffre (0 à 9)</label>' +
+      '<input class="digit" id="digit" type="number" inputmode="numeric" min="0" max="9" step="1" autocomplete="off"' + (done ? ' value="' + d + '" disabled' : "") + ">" +
+      (done ? "" : '<button class="btn btn-primary" type="submit">Valider</button>') + "</form>" + fb + "</article>";
+  }
+
+  function photoCard() {
+    if (state.done) {
+      return '<div class="card done-card pop"><span class="stamp">Aventure terminée</span>' +
+        "<h2>Le Bestiaire est complet</h2>" + (state.team ? "<p><b>Équipe : " + state.team.replace(/</g, "&lt;") + "</b></p>" : "") +
+        "<p>Merci d'avoir retrouvé la cache du marin.</p></div>";
+    }
+    var link = FORM_URL ? FORM_URL + (TEAM_ENTRY ? "?usp=pp_url&" + TEAM_ENTRY + "=" + encodeURIComponent(state.team) : "") : "";
+    return '<div class="card drop"><p class="cap">Dernière étape</p><h2>Dépose ta photo d\'équipe</h2>' +
+      '<p class="lead" style="margin:0">Ta photo valide la fin de l\'aventure.</p>' +
+      (link ? '<a class="btn btn-gold" target="_blank" rel="noopener" href="' + link + '">Déposer ma photo</a>' +
+        '<p class="small">Le formulaire s\'ouvre dans un nouvel onglet. Il demande une connexion à un compte Google pour envoyer la photo.</p>'
+        : '<p class="small">Montre ta photo à l\'organisateur.</p>') +
+      '<button class="btn btn-primary" id="finish" type="button">' + (link ? "J\'ai déposé ma photo : terminer" : "Terminer l\'aventure") + "</button></div>";
+  }
+
+  function finalView() {
+    var A = digit("A"), B = digit("B"), C = digit("C"), D = digit("D"), E = digit("E"), F = digit("F");
+    var ll = "43.69876,7.27814"; /* position exacte de la fontaine, relevée par l'organisateur */
+    return '<article class="card pop"><div class="plate"><span class="figure">' + art("dauphin") + "</span><div>" +
+      '<p class="pl">Planche VII · le Dauphin</p><h2>La cache du marin</h2><p class="latin">Tursiops truncatus</p></div></div></article>' +
+      '<div class="letter"><p>« Si tu lis ceci, tu as réuni mes six pages. Ma cache repose là où l\'eau chante au milieu de la place. »</p><p class="sign">— le marin</p></div>' +
+      '<div class="final-coords" id="coords">N <span>43° 41,' + A + B + C + "'</span><br>E <span>007° 16," + D + E + F + "'</span></div>" +
+      '<div class="row2"><a class="btn btn-primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + ll + '">Ouvrir dans Maps</a>' +
+      '<a class="btn btn-ghost" target="_blank" rel="noopener" href="https://maps.apple.com/?ll=' + ll + '&q=Le%20Dauphin">Ouvrir dans Plans (iPhone)</a>' +
+      '<button class="btn btn-gold" id="copy" type="button">Copier les coordonnées</button></div>' +
+      '<div class="card"><p class="cap">Instructions finales</p><p style="margin:0">Rendez-vous sur place, à la cache du marin. Prenez une photo d\'équipe, puis dépose-la ci-dessous pour valider la fin de l\'aventure.</p></div>' +
+      photoCard() +
+      '<button class="btn btn-ghost" id="to-board3" type="button">Retour au carnet</button>' +
+      '<span hidden id="dm">N 43° 41,' + A + B + C + "' E 007° 16," + D + E + F + "'</span>";
+  }
+
+  function render() {
+    var v = state.view;
+    if (v === "home") el("app").innerHTML = homeView();
+    else el("app").innerHTML = header() + '<main class="gutter">' + (v === "board" ? boardView() : v === "enigma" ? enigmaView() : finalView()) + "</main>";
+    bind();
+    window.scrollTo(0, 0);
+    if (v === "enigma" && !isDone(state.current)) { var i = el("digit"); if (i) { try { i.focus({ preventScroll: true }); } catch (e) {} } }
+  }
+  function go(view, n) { state.view = view; if (n) state.current = n; state.justFound = false; state.error = ""; save(); render(); }
+  function on(id, fn) { var x = el(id); if (x) x.addEventListener("click", fn); }
+
+  function bind() {
+    on("open-rules", function () { el("rules").showModal(); });
+    on("start", function () {
+      var t = el("team-home"), v = t ? t.value.trim() : state.team;
+      if (!v) { state.teamError = "Choisis un nom d'équipe pour commencer."; render(); var i = el("team-home"); if (i) i.focus(); return; }
+      state.team = v; state.teamError = ""; go("board");
+    });
+    var th = el("team-home"); if (th) th.addEventListener("input", function () { state.team = th.value; });
+    on("to-board", function () { go("board"); });
+    on("to-home", function () { go("home"); });
+    on("to-board2", function () { go("board"); });
+    on("to-board3", function () { go("board"); });
+    on("to-final", function () { if (count() === 6) go("final"); });
+    on("reset", function () {
+      var r = el("reset");
+      if (r.dataset.arm === "1") { state.found = {}; state.done = false; state.saved = ""; state.photoURL = ""; go("board"); return; }
+      r.dataset.arm = "1"; r.textContent = "Touche encore pour tout effacer";
+    });
+    on("next", function () { if (count() === 6) go("final"); else go("board"); });
+    on("copy", function () {
+      var t = el("dm").textContent, b = el("copy");
+      function ok() { b.textContent = "Copié"; setTimeout(function () { b.textContent = "Copier les coordonnées"; }, 1800); }
+      function fallback() {
+        var r = document.createRange(); r.selectNodeContents(el("coords"));
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = "Sélectionné : copie-le";
+      }
+      try { navigator.clipboard.writeText(t).then(ok, fallback); } catch (e) { fallback(); }
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".tile"), function (b) {
+      b.addEventListener("click", function () { go("enigma", parseInt(b.dataset.step, 10)); });
+    });
+    on("finish", function () { state.done = true; state.saved = "form"; save(); render(); });
+    var f = el("form");
+    if (f) f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var raw = el("digit").value.trim();
+      if (!/^[0-9]$/.test(raw)) { state.error = "Entre un seul chiffre de 0 à 9."; render(); return; }
+      var s = step(state.current);
+      if (parseInt(raw, 10) === s.answer) { state.found[s.letter] = s.answer; state.justFound = true; state.error = ""; save(); render(); }
+      else { state.error = "Ce n'est pas le bon chiffre, observe bien !"; render(); var i = el("digit"); if (i) i.value = raw; }
+    });
+  }
+
+  el("rules-close").addEventListener("click", function () { el("rules").close(); });
+  load();
+  render();
+})();
+</script>
+
+</body>
+</html>
